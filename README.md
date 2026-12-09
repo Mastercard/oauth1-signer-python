@@ -33,8 +33,8 @@
 Python library for generating a Mastercard API compliant OAuth signature.
 
 ### Compatibility <a name="compatibility"></a>
-| Version    |   Supported Python Versions        |
-|------------|------------------------------------|
+| Version    | Supported Python Versions              |
+|------------|----------------------------------------|
 | **1.11.0** | 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14 |
 
 ⚠️ **Deprecation Notice:**
