@@ -17,5 +17,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: 3.14
       - name: Python Style Checker
-        uses: andymckay/pycodestyle-action@0.1.3
+        run: |
+          pip3 install pycodestyle==2.15.0
+          pycodestyle .
