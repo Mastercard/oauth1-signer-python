@@ -6,11 +6,15 @@ name: broken links?
   schedule:
     - cron: 0 16 * * *
   workflow_dispatch:  
+permissions:
+  contents: read
 jobs:
   linkChecker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        with:
+          persist-credentials: false
 
       - name: Link Checker
         uses: lycheeverse/lychee-action@v2.0.2

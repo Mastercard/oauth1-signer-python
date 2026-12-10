@@ -9,6 +9,8 @@ name: Linter
   schedule:
     - cron: 0 16 * * *
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   sonarcloud:
     name: Lint
