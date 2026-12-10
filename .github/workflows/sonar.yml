@@ -10,21 +10,24 @@ name: Sonar
   schedule:
     - cron: 0 16 * * *
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   sonarcloud:
     name: Sonar
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Check for external PR
         if: ${{ !(contains(github.event.pull_request.labels.*.name, 'safe') ||
           github.event.pull_request.head.repo.full_name == github.repository ||
           github.event_name != 'pull_request_target') }}
         run: echo "Unsecure PR, must be labelled with the 'safe' label, then run the workflow again" && exit 1
       - name: Set up Python 3.14
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v4.9.1
         with:
           python-version: 3.14
       - name: Install dependencies
@@ -39,7 +42,7 @@ jobs:
           coverage run -m pytest
           coverage xml
       - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
           SONAR_TOKEN: '${{ secrets.SONAR_TOKEN }}'
